@@ -1,0 +1,6 @@
+pyrogram
+telethon
+tgcrypto
+uvloop
+aiohttp
+requests

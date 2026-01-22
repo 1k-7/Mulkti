@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  # The Local Telegram Bot API Server (Optional for Pyrogram/Telethon, required for HTTP bots >50MB)
+  telegram-bot-api:
+    image: aiogram/telegram-bot-api:latest
+    environment:
+      TELEGRAM_API_ID: "${API_ID}"
+      TELEGRAM_API_HASH: "${API_HASH}"
+      # reliable mode ensures webhooks/updates are stored on disk
+      TELEGRAM_STAT: "true" 
+    volumes:
+      - ./telegram-bot-api-data:/var/lib/telegram-bot-api
+    ports:
+      - "8081:8081"
+    restart: always
+
+  # Your Execution Bot
+  bot:
+    build: .
+    container_name: debug_bot
+    environment:
+      API_ID: "${API_ID}"
+      API_HASH: "${API_HASH}"
+      BOT_TOKEN: "${BOT_TOKEN}"
+      OWNER_ID: "${OWNER_ID}"
+      # Point to the local server if you ever use HTTP-based libraries
+      TELEGRAM_API_URL: "http://telegram-bot-api:8081"
+    volumes:
+      - .:/app
+    restart: always
+    depends_on:
+      - telegram-bot-api
