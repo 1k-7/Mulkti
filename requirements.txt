@@ -1,4 +1,4 @@
-pyroblack
+pyrotgfork
 telethon
 tgcrypto
 uvloop
