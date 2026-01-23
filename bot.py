@@ -29,7 +29,7 @@ tele_client = TelegramClient('telethon_session', API_ID, API_HASH)
 # The Context Dictionary for /eval
 # You can access these as @clients['pyro'] or @clients['tele']
 clients = {
-    "bsxcs": app,      # Your specific requested key
+    "bot": app,      # Your specific requested key
     "pyro": app,       # Short alias
     "tele": tele_client # Telethon instance
 }
